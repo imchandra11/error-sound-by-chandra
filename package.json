@@ -1,0 +1,75 @@
+{
+  "name": "error-sound-by-chandra",
+  "displayName": "Error-Sound by Chandra",
+  "description": "Plays a random funny sound clip whenever a terminal command fails. Add some humor to your debugging sessions!",
+  "version": "1.0.0",
+  "publisher": "imchandra11",
+  "license": "MIT",
+  "icon": "images/icon.png",
+  "engines": {
+    "vscode": "^1.93.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "error",
+    "sound",
+    "terminal",
+    "audio",
+    "fun",
+    "funny",
+    "notification",
+    "alert"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/chandra/error-sound-by-chandra"
+  },
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "Error Sound",
+      "properties": {
+        "errorSound.enabled": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable or disable error sounds on terminal command failures."
+        },
+        "errorSound.cooldownMs": {
+          "type": "number",
+          "default": 1500,
+          "minimum": 0,
+          "maximum": 30000,
+          "description": "Minimum milliseconds between error sounds (prevents rapid-fire spamming)."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "errorSound.toggle",
+        "title": "Error Sound: Toggle On/Off"
+      },
+      {
+        "command": "errorSound.testSound",
+        "title": "Error Sound: Play Test Sound"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.93.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {}
+}
